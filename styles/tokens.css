@@ -1,0 +1,27 @@
+:root {
+    --bg-primary: #02020a;
+    --text-primary: #fff;
+    --text-secondary: #e29118;
+    --text-body: #c6d7eb;
+    --text-heading: #e6e6f0;
+    --text-muted: #9a9ab0;
+    --accent-purple: #7e5aff;
+    --accent-purple-soft: #7c6fb0;
+    --highlight: rgba(255, 4, 4, 0.644);
+
+    --surface-faint: rgba(255, 255, 255, 0.03);
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-hover: rgba(255, 255, 255, 0.08);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.15);
+
+    --radius-sm: 8px;
+    --radius-lg: 24px;
+
+    --font-body: 'Space Grotesk', sans-serif;
+    --font-display: 'Sedgwick Ave Display', sans-serif;
+
+    --dot-color: #3a4150;
+    --dot-accent: #4f8bff;
+}

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study of Avenor, a full-stack banking and transaction management platform built with ASP.NET, SQL Server and Docker.">
+    <title>Portfolio Project - Avenor Banking</title>
+    <link rel="stylesheet" href="../styles/tokens.css">
+    <link rel="stylesheet" href="../styles/base.css">
+    <link rel="stylesheet" href="../styles/projects.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!--| NAVBAR |-->
+    <header>
+        <nav id="nav-bar">
+            <a href="../index.html" class="nav-brand">David Wommack</a>
+
+            <div class="nav-links">
+                <a href="../index.html#projects" class="nav-item">Projects</a>
+                <a href="../index.html#about-me" class="nav-item">About Me</a>
+                <a href="../index.html#resume" class="nav-item">Resume</a>
+                <a href="../index.html#contact" class="nav-item">Contact</a>
+            </div>
+
+            <details class="mobile-menu">
+                <summary>Menu <span>☰</span></summary>
+
+                <div class="mobile-menu-links">
+                    <a href="#projects" class="nav-item">Projects</a>
+                    <a href="#about" class="nav-item">About Me</a>
+                    <a href="#resume" class="nav-item">Resume</a>
+                    <a href="#contact" class="nav-item">Contact</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <div id="page-content">
+            <h1 id="page-title">Avenor - Banking &amp; Transaction Management</h1>
+
+            <section id="visuals-section" aria-label="Project overview">
+                <div>
+                    <img src="../img/projects/avenor_banking/Client.gif" id="project-display"
+                        alt="Animated walkthrough of the Avenor banking client: signing in, viewing accounts, and moving money.">
+                </div>
+                <div id="extra-info-container">
+                    <div id="extra-info">
+                        <ul class="chip-list chip-list--center">
+                            <li class="chip">ASP.NET</li>
+                            <li class="chip">C#</li>
+                            <li class="chip">SQL Server</li>
+                            <li class="chip">EF Core</li>
+                            <li class="chip">Docker</li>
+                        </ul>
+                    </div>
+                    <a href="https://github.com/clustermoon/Banking-Transaction-Management-Platform"
+                        id="github-link" class="chip">GitHub Repository</a>
+                    <p id="project-description">
+                        A full-stack banking application focused on transaction integrity, secure account management,
+                        and reliable software architecture.
+                    </p>
+                </div>
+            </section>
+
+            <section id="features-section" aria-label="Key features">
+                <ul class="chip-list chip-list--center" id="mobile-chip-tags">
+                    <li class="chip"><img src="../img/icons/icon_shield.svg" alt="">Authentication &amp; Authorization</li>
+                    <li class="chip"><img src="../img/icons/icon_database.svg" alt="">Transactional Ledger</li>
+                    <li class="chip"><img src="../img/icons/icon_transfer.svg" alt="">Concurrency &amp; Idempotency</li>
+                    <li class="chip"><img src="../img/icons/icon_storage.svg" alt="">Containerized Deployment</li>
+                </ul>
+            </section>
+
+            <hr id="section-divider">
+
+            <section id="case-study-section" aria-labelledby="case-study-title">
+                <h2 id="case-study-title">Engineering Case Study</h2>
+                <ol id="case-study">
+                    <li>
+                        <h3>From Coursework to Portfolio Project</h3>
+                        <p>
+                            Avenor originated from a banking application I was tasked with developing during my computer
+                            science coursework. While the original assignment was a full-stack application for a travel
+                            agency, I wanted to expand the project beyond its initial scope. My goal was to create a more
+                            robust and feature-rich application that would serve as a portfolio piece to better showcase
+                            my knowledge and application of skills. I began rebuilding and expanding the application,
+                            retaining a copy of the initial travel agency version for reference while reconsidering its
+                            architecture, functionality, and design, as I began writing notes for how I would change and
+                            adapt the skeleton into what would become my banking application.
+                        </p>
+                        <p>
+                            While my approach could have been just adding more features, I wanted to make a project that
+                            did a better job showcasing my years of experience beyond the relatively lower scope of the
+                            initial travel agency application. After looking online, and finding that it was quite common
+                            to have a banking application as a portfolio piece, I decided that seemed a good direction
+                            for this portfolio project. The underlying engineering problems that a financial application
+                            presents became the initial challenge I needed to address. The more I researched the topic
+                            the more challenges I encountered, like:
+                            <span class="highlight">How do I ensure that simultaneous transactions cannot produce an
+                                incorrect balance?</span>
+                            <span class="highlight">How do I maintain a reliable transaction history?</span>
+                            <span class="highlight">How should administrative privileges be separated from customer
+                                access?</span>
+                        </p>
+                        <p>
+                            Throughout development, I tried to balance three objectives: demonstrating meaningful
+                            technical capabilities, maintaining a manageable project scope, and making the application
+                            accessible to anyone interested in reviewing my work. Those core objectives guided my
+                            decisions and the trade-offs I made throughout development, which I will address at the end
+                            of this case study.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h3>Designing the Architecture</h3>
+                        <p>
+                            I structured Avenor as two independent ASP.NET Core applications within a single repository:
+                            a Web API responsible for business logic and data management, and an MVC client responsible
+                            for the user experience. The two applications communicate exclusively over HTTP. I
+                            intentionally avoided sharing a contracts library between them to preserve an explicit
+                            application boundary. While this introduces some duplication in request and response models,
+                            I considered that an acceptable trade-off at the current scale of the project.
+                        </p>
+                        <p>
+                            Within the API, I organized the code around responsibilities rather than introducing a large
+                            number of separate architectural projects. Domain logic, application features, identity
+                            management, persistence, and infrastructure each have clearly defined responsibilities.
+                            I considered more elaborate architectural patterns but wanted the structure to remain
+                            proportional to the size of the application. My objective was not to introduce abstraction
+                            for its own sake. Additionally, I wanted this portfolio project to be easy to run and
+                            explore without requiring a developer to install multiple tools or configure a database
+                            manually.
+                        </p>
+                        <img src="../img/projects/avenor_banking/architecture_diagram.png" id="architecture-diagram"
+                            loading="lazy"
+                            alt="Architecture diagram showing the MVC client communicating over HTTP with the Web API, which uses a SQL Server database.">
+                    </li>
+
+                    <li>
+                        <h3>Challenge of Moving Money</h3>
+                        <p>
+                            One of the most interesting challenges I encountered during development was ensuring the
+                            integrity of financial transactions. Meaning, making transactions reliable and correct even
+                            when requests are repeated, interrupted, or parallel.
+
+                            Initially, depositing or withdrawing money appeared to be a relatively straightforward
+                            operation: retrieve an account, validate the available balance, modify it, and save the
+                            result. However, this approach introduces problems when multiple requests interact with the
+                            same account simultaneously.
+                        </p>
+                        <p>
+                            Through experimentation, I began exploring <span class="highlight">parallelism</span>, also
+                            called concurrency. I encountered the challenge organically while performing tests on the
+                            backend Scalar. Once the cat was out of the bag, it was clear that I needed to consider
+                            safeguards for the application to ensure that simultaneous requests could not produce an
+                            incorrect balance.
+
+                            Initially I assumed that safeguards could be implemented at the application level, but it did
+                            not take long for me to realize that the database itself was a more appropriate place to
+                            enforce these rules. To accomplish this, I created a dedicated ledger service that
+                            centralized the changes made to account balances. This way if two requests are made, they
+                            both come through as separate requests, and since the ledger records the transactions, I was
+                            able to verify which transaction should be processed first, and which should be rejected.
+                        </p>
+                        <p>
+                            Transfers introduced an additional challenge because two accounts must be modified together.
+                            I implemented transfers within a single database transaction, with accounts locked in a
+                            consistent order to prevent opposing transfers from creating a circular dependency.
+
+                            Since I was already enforcing transactional integrity, I learned of idempotency through my
+                            research and decided to introduce idempotency keys to ensure that a repeated request, such as
+                            one retried after a network interruption, cannot accidentally process the same operation
+                            twice.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h3>Security Considerations</h3>
+                        <p>
+                            Ensuring the security of user transactions meant nothing if the actual user accounts were not
+                            secure. Since this portfolio project was working with the objective of being robust while
+                            having it be easy to run and explore, I wanted to ensure that the application was secure
+                            without requiring a developer to configure a production-grade secret management system. I
+                            wanted to demonstrate an understanding of security principles without introducing unnecessary
+                            complexity that would make the application difficult to run and explore, since its job is
+                            for demonstration, rather than to be posted as a production banking system. This trade-off
+                            came with the understanding that a production system would require additional security
+                            measures, such as multi-factor authentication, password recovery, distributed session
+                            management, rate limiting, and production-grade secret management, which were deliberately
+                            deferred. While an earlier version did have these features, my core goals shifted the project
+                            towards a more robust demonstration.
+                        </p>
+                        <p>
+                            I chose ASP.NET Core Identity for user management, password hashing, and account lockout
+                            instead of implementing these mechanisms myself. Personally, I felt it more reliable and
+                            better practice to use established libraries on the topic of security rather than attempting
+                            to recreate them.
+
+                            Authentication uses short-lived JWT access tokens, with an additional server-side security
+                            stamp check on authenticated requests. This allows logout to invalidate outstanding tokens
+                            rather than simply removing a user's local session.
+
+                            The trade-off is that authenticated requests require an additional user lookup, sacrificing
+                            some of the stateless benefits typically associated with JWT authentication in exchange for
+                            explicit session revocation.
+
+                            I also separated customer and administrative responsibilities through role-based
+                            authorization and account ownership validation. Customers cannot access another customer's
+                            accounts, and administrative account status changes require a reason and are recorded in an
+                            audit trail.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h3>Testing and The Demonstration Experience</h3>
+                        <p>
+                            An important consideration throughout development was how another developer would experience
+                            the project. I wanted someone reviewing my portfolio to be able to run the entire
+                            application without manually configuring a database, installing multiple development tools,
+                            or creating test data.
+
+                            Using Docker Compose, I configured the client, API, and SQL Server database to start
+                            together with a single command. Health checks ensure that each service is ready before its
+                            dependent services begin initialization.
+
+                            I also created representative demo accounts with transaction histories, different account
+                            statuses, and administrative audit records. Rather than inserting this data independently of
+                            the application, I chose to generate it through the same business logic used during normal
+                            operation.
+                        </p>
+                        <p>
+                            For testing, I chose to run API integration tests against disposable SQL Server instances
+                            using Testcontainers. An in-memory database would have been faster, but it would not have
+                            reproduced the database-specific constraints, triggers, locking behavior, and transaction
+                            semantics that were central to the project.
+
+                            Additionally, the repository's automated continuous integration provides another
+                            verification layer through builds, formatting checks, tests, and full-stack smoke tests.
+
+                            These decisions introduced additional development complexity, but ultimately
+                            improved the reliability of the application and the demonstration experience for anyone
+                            looking to explore the project.
+                        </p>
+                    </li>
+
+                    <li>
+                        <h3>Trade-offs and Lessons Learned</h3>
+                        <p>
+                            One of the recurring challenges throughout development was determining where additional
+                            complexity provided meaningful value and where it simply expanded the scope of the project.
+
+                            Avenor was developed as a demonstration of my software engineering capabilities rather than
+                            as a production banking system. This distinction influenced several architectural decisions.
+
+                            I chose to prioritize transactional correctness, database integrity, authentication, and
+                            automated testing over features that would introduce additional dependencies or increase the
+                            time required to explore the application.
+                        </p>
+                        <p>
+                            Some production level features, including multi-factor authentication, password recovery,
+                            distributed session management, rate limiting, and production-grade secret management, were
+                            deliberately deferred.
+
+                            My reasoning was these features would have increased the complexity of the project without
+                            providing a meaningful layer towards the demonstration of my abilities. Since this project was
+                            made specifically for the sake of a portfolio, my goals were to demonstrate capability to use
+                            and learn technologies and be able to produce an approximation of a production level
+                            application, while still being digestible and easy to run for someone looking to explore my
+                            work.
+                        </p>
+                        <p>
+                            With the project complete, and the clarity of hindsight, I can say that I am proud of this
+                            project, but would approach it differently if I were to do it again. The value I gained from
+                            this project is not only in the final product, but in the lessons learned and the experience
+                            gained from accomplishing it. My initial starting point was a rather crude travel agency
+                            application, and I was able to take the underlying architecture and not only transform but
+                            vastly expand it into a more robust and feature-rich banking application.
+                        </p>
+                        <p>
+                            While it was fun, I think my next project will go a different direction, exploring new
+                            kinds of interesting projects to showcase. Thank you for taking the time to read about my
+                            work and...
+                        </p>
+                        <p class="case-study-signoff">On to the next project!</p>
+                    </li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>©2026 David Wommack.</p>
+    </footer>
+</body>
+
+</html>

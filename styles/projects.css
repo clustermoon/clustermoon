@@ -1,0 +1,167 @@
+main {
+    position: relative;
+    display: flow-root;
+    isolation: isolate;
+}
+
+main::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(1rem, 8vw, 18rem);
+    right: clamp(1rem, 8vw, 18rem);
+    background: rgba(100, 65, 145, 0.10);
+    z-index: -1;
+    pointer-events: none;
+}
+
+#page-content {
+    margin: 6rem 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/*| Overview | ------------------------------------------------------------------------*/
+
+#visuals-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 3rem;
+}
+
+#project-display {
+    max-width: min(30rem, 100%);
+    max-height: 20rem;
+    border-radius: var(--radius-sm);
+}
+
+#extra-info-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#extra-info {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    max-width: 15rem;
+    max-height: 8rem;
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+#github-link {
+    margin-top: 1rem;
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+#github-link:hover,
+#github-link:focus-visible { color: var(--text-secondary); }
+
+#project-description {
+    max-width: 18rem;
+    padding-left: 2rem;
+}
+
+/*| Features | ------------------------------------------------------------------------*/
+
+#features-section { margin-top: 2rem; }
+
+#section-divider {
+    width: 30%;
+    margin: 3rem 0;
+    border: 1px solid var(--border);
+}
+
+#case-study-section { max-width: 50rem; }
+
+#case-study {
+    list-style: none;
+    counter-reset: item;
+    margin: 0;
+    padding: 0;
+}
+
+#case-study li {
+    counter-increment: item;
+    position: relative;
+    padding-left: 2rem;
+    margin-bottom: 2rem;
+}
+
+#case-study li::before {
+    content: counter(item, decimal-leading-zero);
+    position: absolute;
+    left: -1em;
+    top: -0.25em;
+    font-size: 2rem;
+    color: var(--accent-purple-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+#case-study h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-heading);
+}
+
+#case-study p {
+    margin: 0.25rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+    text-indent: 2rem;
+}
+
+#case-study p + p { margin-top: 1.25rem; }
+
+#case-study .case-study-signoff {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.highlight { color: var(--highlight); }
+
+#architecture-diagram {
+    display: block;
+    max-width: min(25rem, 100%);
+    margin: 2rem auto 0;
+}
+
+
+@media (max-width: 600px) {
+    #project-display {
+        max-width: min(15rem, 100%);
+        max-height: 20rem;
+        border-radius: var(--radius-sm);
+        margin-left: 5rem;
+    }
+
+    #visuals-section{
+        display: flex;
+        flex-direction: column;
+    }
+
+    #page-title{
+        font-size: 0.9rem;
+    }
+
+    #mobile-chip-tags{
+        display: flex;
+        flex-direction: column;
+    }
+
+    #case-study{
+        margin: 4em;
+    }
+
+    #case-study-title{
+        margin-left: 2.5em;
+    }
+}

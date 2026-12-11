@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portfolio of David Wommack, software developer: projects, background, resume and contact details.">
+    <title>David Wommack Portfolio</title>
+    <link rel="stylesheet" href="./styles/tokens.css">
+    <link rel="stylesheet" href="./styles/base.css">
+    <link rel="stylesheet" href="./styles/index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script type="module" src="./scripts/main.js"></script>
+</head>
+
+<body>
+    <!--| NAVBAR |-->
+    <header>
+        <nav id="nav-bar">
+            <a href="./index.html" class="nav-brand">David Wommack</a>
+
+            <div class="nav-links">
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#about-me" class="nav-item">About Me</a>
+                <a href="#resume" class="nav-item">Resume</a>
+                <a href="#contact" class="nav-item">Contact</a>
+            </div>
+
+            <details class="mobile-menu">
+                <summary>Menu <span>☰</span></summary>
+
+                <div class="mobile-menu-links">
+                    <a href="#projects" class="nav-item">Projects</a>
+                    <a href="#about" class="nav-item">About Me</a>
+                    <a href="#resume" class="nav-item">Resume</a>
+                    <a href="#contact" class="nav-item">Contact</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main>
+        <!--| HOME |-->
+        <section class="content-section" id="home" data-bg="model" aria-labelledby="home-title">
+            <div>
+                <h1 id="home-title">DAVID<br>WOMMACK</h1>
+                <p id="home-tagline">Software Developer</p>
+            </div>
+        </section>
+
+        <!--| PROJECTS |-->
+        <section class="content-section" id="projects" aria-labelledby="projects-title">
+            <h2 id="projects-title">Projects</h2>
+            <div id="project-grid">
+
+                <a class="project-card" href="./pages/avenor.html">
+                    <div class="project-card-art">
+                        <div class="project-card-media">
+                            <img class="project-card-still" src="./img/projects/avenor_banking/avenor_static_thumbnail.png"
+                                alt="Avenor banking platform, project thumbnail.">
+                            <video class="project-card-video" src="./img/projects/avenor_banking/avenor_animated_thumbnail.mp4"
+                                muted loop playsinline preload="metadata" aria-hidden="true"></video>
+                        </div>
+                        <svg class="project-card-border" aria-hidden="true"><path /></svg>
+                    </div>
+                    <div class="project-card-caption">
+                        <h3 class="project-card-name">Avenor</h3>
+                        <p class="project-card-desc">Banking &amp; transaction management platform.</p>
+                        <ul class="chip-list chip-list--center">
+                            <li class="chip">C#</li>
+                            <li class="chip">ASP.NET</li>
+                            <li class="chip">SQL Server</li>
+                            <li class="chip">EF Core</li>
+                            <li class="chip">Docker</li>
+                            <li class="chip">CI</li>
+                        </ul>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!--| ABOUT |-->
+        <section class="content-section" id="about-me" data-bg="dots" aria-labelledby="about-title">
+            <article class="about-card">
+                <img id="about-img" src="./img/home/profilepic.webp" loading="lazy"
+                    alt="David Wommack holding a camera to his face while smiling.">
+
+                <h2 id="about-title">DAVID<br>WOMMACK</h2>
+
+                <div id="about-description">
+                    <p class="about-lead">Hey! I'm David.</p>
+
+                    <p>I started programming when I was 12. I fell into it as a hobby trying to make cool stuff for
+                        myself and my friends. As I grew I never stopped making applications in my free time, learning and
+                        scripting applications nearly every day. That became my normal, where I genuinely enjoy spending my time
+                        programming. Growing up I moved a lot because of my parents' jobs, and never was able to settle into
+                        a hobby or a club to call my own. However, those experiences widened my horizons and my exposure, and gave me wisdom that I
+                        can't replace. Because I moved so much, I always had my head in the clouds, constantly daydreaming. But one day I decided
+                        I wanted to make a game, inspired by a PS2 game called "Shadow of the Colossus". I didn't know it at the time,
+                        but I had found a medium that truly clicked with me.
+                    </p>
+
+                    <p>Sixteen years later, that curiosity hasn't gone away. What started with making games has grown
+                        into a broader interest in software engineering, from real-time systems and networking to
+                        backend development and application architecture. I love the process of taking an idea,
+                        understanding the problems behind it, and figuring out how to turn it into something
+                        functional.</p>
+
+                    <p>Much of my experience has come through trial and tribulation. I taught myself a vast array of concepts for my
+                        independent projects, and those projects taught me quite a bit
+                        about failure, iteration, and the importance of thoughtful design. Over time, I've learned to
+                        value maintainable code, deliberate architectural decisions, and knowing when to simplify
+                        rather than add complexity.</p>
+
+                    <p>One of the things I value most about programming is that there's always something new to
+                        understand. I don't believe being a good developer means memorizing every technology or knowing
+                        every answer. It's about developing the ability to reason through unfamiliar problems,
+                        understand how systems fit together, and learn what you need to move forward.</p>
+
+                    <p>Today, I'm pursuing my Computer Science degree and looking to bring that experience into
+                        professional software development. While games were my introduction to programming, my
+                        interests extend well beyond them. I'm excited by the opportunity to work alongside other
+                        developers, contribute to meaningful projects, and continue growing as an engineer.</p>
+                </div>
+            </article>
+        </section>
+
+        <!--| RESUME |-->
+        <section class="content-section" id="resume" aria-labelledby="resume-title">
+            <div>
+                <h2 id="resume-title">RESUME &amp;<br>QUALIFICATIONS</h2>
+                <p id="resume-summary">The highlights at a glance. Grab the PDF for the full one-page version.</p>
+                <div class="resume-actions">
+                    <a class="resume-btn resume-btn--primary" href="./files/resume_david_wommack.pdf" target="_blank"
+                        rel="noopener">View Resume</a>
+                    <a class="resume-btn" href="./files/resume_david_wommack.pdf" download>Download PDF</a>
+                </div>
+            </div>
+
+            <div class="resume-cards">
+                <div class="resume-card">
+                    <h3>Background</h3>
+                    <ul class="bullet-list">
+                        <li>A.A. in Computer Science; pursuing my B.A.</li>
+                        <li>Full-Stack Software Engineering certification - SCI</li>
+                        <li>Information Technology Specialist in HTML and CSS - Certiport</li>
+                        <li>16 years of independent programming experience</li>
+                        <li>Experience working collaboratively in a professional team environment</li>
+                    </ul>
+                </div>
+
+                <div class="resume-card resume-card--tall">
+                    <h3>Capabilities</h3>
+                    <ul class="bullet-list">
+                        <li>Full-Stack application development - Building and connecting web interfaces, backend services, and APIs.</li>
+                        <li>Database design and data integrity - Working with relational databases, transactions, and persistent application data.</li>
+                        <li>Software architecture - Structuring applications around maintainability, modularity, and clearly defined responsibilities.</li>
+                        <li>Testing and quality assurance - Writing automated tests and verifying critical application behavior.</li>
+                        <li>Development workflows - Using Git, pull requests, CI, and technical documentation to manage software development.</li>
+                        <li>Technical problem-solving - Investigating unfamiliar systems, understanding their behavior, and implementing solutions.</li>
+                    </ul>
+                </div>
+
+                <div class="resume-card">
+                    <h3>Tech Stack</h3>
+                    <ul class="chip-list">
+                        <li class="chip chip--lg">C#</li>
+                        <li class="chip chip--lg">TypeScript</li>
+                        <li class="chip chip--lg">Rust</li>
+                        <li class="chip chip--lg">SQL Server</li>
+                        <li class="chip chip--lg">ASP.NET</li>
+                        <li class="chip chip--lg">MongoDB</li>
+                        <li class="chip chip--lg">Entity Framework Core</li>
+                        <li class="chip chip--lg">JavaScript</li>
+                        <li class="chip chip--lg">Docker</li>
+                        <li class="chip chip--lg">Godot</li>
+                        <li class="chip chip--lg">Git / GitHub Actions</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!--| CONTACT |-->
+        <section class="content-section" id="contact" data-bg="dots" aria-labelledby="contact-title">
+            <h2 id="contact-title">Computer Science<br>Is My <span class="accent">Passion!</span></h2>
+            <div id="contact-hero" data-tether>
+                <p><a href="mailto:David.wommack@gmail.com">David.wommack@gmail.com</a></p>
+            </div>
+            <div id="contact-socials">
+                <a class="contact-social-button" href="https://github.com/clustermoon" aria-label="GitHub">
+                    <img class="contact-social-image" src="./img/home/icon_github.svg" alt=""></a>
+                <a class="contact-social-button" href="https://www.instagram.com/moon_bender/" aria-label="Instagram">
+                    <img class="contact-social-image" src="./img/home/icon_instagram.svg" alt=""></a>
+                <a class="contact-social-button" href="https://www.linkedin.com/in/david-wommack-68a4aa16b/" aria-label="LinkedIn">
+                    <img class="contact-social-image" src="./img/home/icon_linkedin.svg" alt=""></a>
+                <a class="contact-social-button" href="https://x.com/DavidWommack_" aria-label="X (Twitter)">
+                    <img class="contact-social-image" src="./img/home/icon_twitter.svg" alt=""></a>
+                <a class="contact-social-button" href="https://www.youtube.com/@DavidWommack" aria-label="YouTube">
+                    <img class="contact-social-image" src="./img/home/icon_youtube.svg" alt=""></a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>©2026 David Wommack.</p>
+    </footer>
+</body>
+
+</html>
