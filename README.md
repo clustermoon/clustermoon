@@ -1,32 +1,50 @@
-# David Wommack — Developer Portfolio
+# David Wommack | Software Developer
 
-Personal portfolio website showcasing my software engineering
-experience, selected projects, technical case studies, and
-professional background.
+I'm a software developer with a background in independent
+software engineering, commercial development, and computer
+science education.
 
-## Live Website
+I've been programming since 2011, developing software across
+application development, procedural generation, multiplayer
+networking, developer tooling, and performance-oriented systems.
 
-[Visit Portfolio](https://davidwommack.com/)
+My interests include software architecture, algorithm design,
+concurrent programming, and computational optimization.
 
-## Technologies
+## Selected Projects
 
-- HTML5
-- CSS3
-- JavaScript
-- GitHub Pages
+### Avenor — Banking & Transaction Management
 
-## Purpose
+A full-stack banking application focused on transactional
+integrity, concurrency management, authentication,
+authorization, and automated testing.
 
-This website serves as a centralized presentation of my
-professional experience, independent software development,
-technical accomplishments, and ongoing work.
+**Technologies:** C#, ASP.NET Core, Entity Framework Core,
+SQL Server, Docker, GitHub Actions.
 
-## Running Locally
+[View Repository](https://github.com/clustermoon/Banking-Transaction-Management-Platform)
 
-Clone the repository and open `index.html`, or serve the
-root directory using a local development server.
+## Technical Skills
 
-## Copyright
+- **Languages:** C#, Rust, JavaScript, Python, SQL, GDScript
+- **Frameworks:** ASP.NET Core, Entity Framework Core, Node.js
+- **Databases:** SQL Server, MongoDB
+- **Tools:** Git, Docker, GitHub Actions, Godot, Unity
+- **Engineering:** Concurrent programming, algorithm design,
+  REST APIs, software architecture, and automated testing
 
-Copyright © 2026 David Wommack. All rights reserved.
-Third-party resources remain subject to their respective licenses.
+## Currently Working On
+
+- Preparing an existing Rust-based procedural voxel terrain
+  engine for public release.
+- Pursuing formal computer science education.
+- Expanding my knowledge of software architecture and
+  engineering practices.
+
+## Professional Links
+
+- [Portfolio & Resume](https://davidwommack.com)
+- [LinkedIn](INSERT_LINKEDIN_URL)
+
+Open to full-time software development opportunities
+and nationwide relocation.
